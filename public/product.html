@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Shop-E</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <a href="welcome.html">
+                        <h1>Shop-E</h1>
+                        <span class="brand-tagline">Premium Shopping</span>
+                    </a>
+                </div>
+                <div class="nav-menu">
+                    <a href="cart.html" class="nav-btn cart-btn">
+                        <span class="cart-icon">🛒</span>
+                        Cart (<span id="cart-count">0</span>)
+                    </a>
+                    <button id="logout-btn" class="nav-btn">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Products Section -->
+        <main class="section">
+            <div class="products-container">
+                <div class="products-header">
+                    <h2>Discover Products</h2>
+                    <p>Find exactly what you're looking for</p>
+                </div>
+                
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <label for="category-filter">Category</label>
+                        <select id="category-filter">
+                            <option value="all">All Categories</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Home">Home</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Fashion">Fashion</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="search-input">Search</label>
+                        <input type="text" id="search-input" placeholder="Search products...">
+                    </div>
+                    <div class="filter-group">
+                        <label for="min-price">Min Price</label>
+                        <input type="number" id="min-price" placeholder="₹0">
+                    </div>
+                    <div class="filter-group">
+                        <label for="max-price">Max Price</label>
+                        <input type="number" id="max-price" placeholder="₹1000">
+                    </div>
+                    <button id="apply-filters" class="btn-secondary">Apply Filters</button>
+                </div>
+                
+                <div id="products-grid" class="products-grid">
+                    <!-- Products will be loaded here -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Product Detail Modal -->
+        <div id="product-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div class="product-detail">
+                    <div class="product-image-container">
+                        <img id="modal-product-image" src="/uploads/product-placeholder.png" alt="">
+                    </div>
+                    <div class="product-info">
+                        <h2 id="modal-product-name"></h2>
+                        <p id="modal-product-category" class="product-category"></p>
+                        <p id="modal-product-price" class="product-price"></p>
+                        <p id="modal-product-description" class="product-description"></p>
+                        <div class="product-actions">
+                            <button id="modal-add-to-cart" class="btn-primary">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="product.js"></script>
+</body>
+</html>
